@@ -219,7 +219,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Potential Improvements
 
-Below are high‑impact improvements that could be doen in extra time that would increase maintainability, quality and feature‑readiness.
+Below are high‑impact improvements that could be done in extra time that would increase maintainability, quality and feature‑readiness.
 
 1. Design fidelity and polish
    - Audit spacing, typography scales, and radii to ensure consistency across all screens.
@@ -244,3 +244,13 @@ Below are high‑impact improvements that could be doen in extra time that would
    - Normalize conditional CSS patterns into small helpers (e.g., `cn`/`clsx`) and props for state (active/disabled/dimmed) instead of string interpolation scattered across files.
    - Add ESLint rules for consistency (e.g., import order, explicit return types on exported functions) and a Prettier config for formatting.
    - Add unit tests for pure helpers and simple components; add playwright/cypress smoke tests to cover step transitions.
+
+## AI Tools & Techniques Used During Development
+
+This project was developed with assistance from an AI pair‑programmer to keep iteration fast and consistent:
+
+- Conversational code generation to scaffold components and refactor logic into smaller parts.
+- Design‑driven implementation from screenshots/specs to reproduce visual elements (cards, toggles, loaders) and behaviors (fixed viewport, stacked steps, dimmed neighbors).
+- MCP Server From Figma was used in integration with cursor, to speed up the development process.
+
+All output was reviewed/edited to conform to the repository’s style and constraints; the final code remains human‑owned and maintainable.
