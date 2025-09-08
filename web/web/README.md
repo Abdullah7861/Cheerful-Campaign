@@ -216,3 +216,31 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Potential Improvements
+
+Below are high‑impact improvements that could be doen in extra time that would increase maintainability, quality and feature‑readiness.
+
+1. Design fidelity and polish
+   - Audit spacing, typography scales, and radii to ensure consistency across all screens.
+   - Centralize shared styles (tokens) for paddings, borders, and shadows so screens remain visually coherent when updated.
+   - Build tiny primitives for frequently repeated UI (card, toggle, toolbar row, chips). This will reduce drift and make refinements trivial.
+
+2. Component structure and repository layout
+   - Introduce a simple domain‑driven directory structure under `src/`:
+     - `components/primitives/` (Button, Card, Toggle, Chip, Toolbar, Field)
+     - `modules/campaign/` (layout + steps as feature modules)
+     - `lib/` (utilities, validators, types)
+   - Split large step files into smaller subcomponents (e.g., `RulesList`, `RuleItem`, `UploadCard`, `ProductsList`). This improves readability, testability, and reuse.
+   - Co‑locate step‑specific helpers (types, constants) next to their components to simplify navigation.
+
+3. API‑readiness and data layer
+   - Introduce a typed API client (e.g., `lib/api.ts`) with fetch wrappers that enforce response typing and error handling.
+   - Move state that crosses screens (e.g., product details, rules, integration selections, email draft) into a single source of truth (React Context, Zustand, or TanStack Query depending on needs).
+   - Define request/response types in `src/types/` and keep pure UI components unaware of transport details. This will make it trivial to hook up real endpoints later.
+
+4. Code quality and deduplication
+   - Extract repeated UI into primitives mentioned above to eliminate repetition (e.g., repeated rule cards, dashed upload areas, footer bars).
+   - Normalize conditional CSS patterns into small helpers (e.g., `cn`/`clsx`) and props for state (active/disabled/dimmed) instead of string interpolation scattered across files.
+   - Add ESLint rules for consistency (e.g., import order, explicit return types on exported functions) and a Prettier config for formatting.
+   - Add unit tests for pure helpers and simple components; add playwright/cypress smoke tests to cover step transitions.
